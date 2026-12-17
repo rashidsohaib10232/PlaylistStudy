@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "PlaylistStudy",
+    "slug": "playliststudy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "playliststudy",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.playliststudy.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#09090B"
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "playliststudy",
+              "host": "auth-callback"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

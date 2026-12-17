@@ -1,0 +1,6 @@
+{
+  "name": "PlaylistStudy",
+  "description": "Mobile companion app for PlaylistStudy with YouTube playlists, markdown notes, and study timeline synced via Supabase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
