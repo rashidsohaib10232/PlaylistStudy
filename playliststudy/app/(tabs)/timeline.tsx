@@ -223,7 +223,7 @@ export default function TimelineScreen() {
                 </View>
               </View>
             </View>
-          ) : null
+          ) : undefined
         }
         renderItem={({ item, index }) => {
           const prev = index > 0 ? orderedItems[index - 1] : null;

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
-import * as FileSystem from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -162,11 +162,9 @@ export function NotesEditor({
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)/g, '') || 'course';
-    const fileUri = `${FileSystem.cacheDirectory}${safeName}-notes.md`;
-
-    await FileSystem.writeAsStringAsync(fileUri, markdown, {
-      encoding: FileSystem.EncodingType.UTF8,
-    });
+    const file = new File(Paths.cache, `${safeName}-notes.md`);
+    file.create({ overwrite: true });
+    file.write(markdown);
 
     const canShare = await Sharing.isAvailableAsync();
     if (!canShare) {
@@ -175,7 +173,7 @@ export function NotesEditor({
       return;
     }
 
-    await Sharing.shareAsync(fileUri, {
+    await Sharing.shareAsync(file.uri, {
       mimeType: 'text/markdown',
       dialogTitle: `Export ${course.title} Notes (.md)`,
       UTI: 'net.daringfireball.markdown',

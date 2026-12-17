@@ -1,6 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
-import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
+import {
+  useFocusEffect,
+  useLocalSearchParams,
+  useRouter,
+} from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -48,7 +52,6 @@ export default function CourseScreen() {
   const { user } = useAuth();
   const { showToast } = useToast();
   const router = useRouter();
-  const navigation = useNavigation();
   const { width } = useWindowDimensions();
   const {
     setLocalProgress,
@@ -227,25 +230,23 @@ export default function CourseScreen() {
   }, [savePositionForVideo]);
 
   // Save position when leaving screen + handle Android hardware Back button
-  useEffect(() => {
-    const unsubBeforeRemove = navigation.addListener('beforeRemove', () => {
-      savePositionForVideo(currentVideoIdRef.current);
-    });
+  useFocusEffect(
+    useCallback(() => {
+      const backSub = BackHandler.addEventListener('hardwareBackPress', () => {
+        savePositionForVideo(currentVideoIdRef.current);
+        if (router.canGoBack()) {
+          router.back();
+          return true;
+        }
+        return false;
+      });
 
-    const backSub = BackHandler.addEventListener('hardwareBackPress', () => {
-      savePositionForVideo(currentVideoIdRef.current);
-      if (router.canGoBack()) {
-        router.back();
-        return true;
-      }
-      return false;
-    });
-
-    return () => {
-      unsubBeforeRemove();
-      backSub.remove();
-    };
-  }, [navigation, router, savePositionForVideo]);
+      return () => {
+        backSub.remove();
+        savePositionForVideo(currentVideoIdRef.current);
+      };
+    }, [router, savePositionForVideo])
+  );
 
   const handlePlaylistIdsExtracted = useCallback(
     async (ids: string[]) => {

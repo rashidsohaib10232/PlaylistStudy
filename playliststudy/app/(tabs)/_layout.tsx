@@ -30,7 +30,11 @@ export default function TabsLayout() {
         options={{
           title: 'Courses',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="library-outline" size={size} color={color} />
+            <Ionicons
+              name="library-outline"
+              size={size}
+              color={typeof color === 'string' ? color : colors.accent}
+            />
           ),
         }}
       />
@@ -39,7 +43,11 @@ export default function TabsLayout() {
         options={{
           title: 'Timeline',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="calendar-outline" size={size} color={color} />
+            <Ionicons
+              name="calendar-outline"
+              size={size}
+              color={typeof color === 'string' ? color : colors.accent}
+            />
           ),
         }}
       />
@@ -48,7 +56,11 @@ export default function TabsLayout() {
         options={{
           title: 'Settings',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" size={size} color={color} />
+            <Ionicons
+              name="settings-outline"
+              size={size}
+              color={typeof color === 'string' ? color : colors.accent}
+            />
           ),
         }}
       />
